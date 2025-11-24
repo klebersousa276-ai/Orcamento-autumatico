@@ -1,0 +1,381 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Indiana Gesso e Drywall Estimator — Premium</title>
+<style>
+  :root{
+    --bg:#0b0b0b; --card:#0f0f0f; --muted:#bfbdb8;
+    --gold:#caa952; --gold-2:#d4b85a; --white:#ffffff;
+    --accent:#111111;
+    --radius:14px;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial;color:var(--white);background:linear-gradient(180deg,#050505 0%, #0b0b0b 60%);-webkit-font-smoothing:antialiased}
+  .page{max-width:1200px;margin:36px auto;padding:28px}
+  .shell{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(0,0,0,0.02)); border:1px solid rgba(255,255,255,0.04); border-radius:20px; overflow:hidden; display:grid; grid-template-columns:1fr 420px; gap:28px; box-shadow: 0 10px 40px rgba(0,0,0,0.6)}
+  header.hero{grid-column:1/-1; display:flex; align-items:center; justify-content:space-between; padding:28px 36px; background-image: linear-gradient(90deg, rgba(0,0,0,0.3), rgba(0,0,0,0.5));}
+  .brand {display:flex; gap:16px; align-items:center}
+  .logo {width:56px;height:56px;border-radius:12px;background:linear-gradient(135deg,var(--gold),var(--gold-2)); display:flex;align-items:center;justify-content:center; font-weight:700; color:#080808; font-size:20px; box-shadow: 0 6px 18px rgba(202,169,82,0.14)}
+  .brand h1{margin:0;font-size:20px;letter-spacing:0.4px}
+  .tag{color:var(--muted);font-size:13px}
+  .hero-visual{width:420px;height:96px;border-radius:10px;overflow:hidden;border:1px solid rgba(255,255,255,0.03)}
+  .hero-visual img{width:100%;height:100%;object-fit:cover; filter:grayscale(0.2) contrast(1.05)}
+  .content{padding:28px}
+  .section-title{color:var(--muted);font-size:13px;margin-bottom:8px}
+  .card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(0,0,0,0.02)); border-radius:12px;padding:16px;border:1px solid rgba(255,255,255,0.03)}
+  .inputs{display:grid;gap:12px}
+  select, input[type="text"], input[type="number"], .file-input {
+    width:100%; padding:12px 14px; border-radius:10px; border:1px solid rgba(255,255,255,0.06);
+    background:transparent; color:var(--white); font-size:14px;
+  }
+  .row{display:flex;gap:12px}
+  .row .col{flex:1}
+  .muted{color:var(--muted);font-size:13px}
+  .btn{display:inline-flex;align-items:center;gap:10px;padding:12px 16px;border-radius:10px;border:none;cursor:pointer;font-weight:600}
+  .btn-primary{background:linear-gradient(90deg,var(--gold),var(--gold-2)); color:#080808; box-shadow: 0 6px 24px rgba(210,180,90,0.08)}
+  .btn-ghost{background:transparent;border:1px solid rgba(255,255,255,0.06); color:var(--white)}
+  .rooms{margin-top:12px;display:flex;flex-direction:column;gap:10px}
+  .room-item{display:flex;justify-content:space-between;align-items:center;padding:10px;border-radius:10px;background:linear-gradient(90deg, rgba(255,255,255,0.01), rgba(0,0,0,0.02));border:1px solid rgba(255,255,255,0.02)}
+  .room-item .meta{display:flex;gap:12px;align-items:center}
+  .tag-room{background:rgba(255,255,255,0.03);padding:6px 10px;border-radius:8px;color:var(--muted);font-size:13px}
+  .remove-btn{background:transparent;border:none;color:#ff6b6b;cursor:pointer;font-weight:700}
+
+  /* Right column */
+  .side{padding:22px; border-left:1px solid rgba(255,255,255,0.02); background:linear-gradient(180deg, rgba(0,0,0,0.02), transparent)}
+  .estimate-box{border-radius:12px;padding:18px;background:linear-gradient(90deg, rgba(35,33,32,0.6), rgba(18,18,18,0.6)); border:1px solid rgba(255,255,255,0.02)}
+  .estimate-amount{font-size:26px;font-weight:800;color:var(--gold); margin:8px 0}
+  .small{font-size:13px;color:var(--muted)}
+
+  footer{grid-column:1/-1;padding:18px 36px;background:linear-gradient(180deg, rgba(255,255,255,0.01), rgba(0,0,0,0.02));display:flex;justify-content:space-between;align-items:center}
+  footer .muted{color:var(--muted)}
+  .cta{display:flex;gap:12px;align-items:center}
+
+  /* responsive */
+  @media (max-width:980px){
+    .shell{grid-template-columns:1fr; padding:0}
+    .hero-visual{display:none}
+    .page{padding:18px}
+    footer{flex-direction:column;gap:10px}
+  }
+
+  /* subtle interactions */
+  .btn:hover{transform:translateY(-2px);transition:all .18s ease}
+  .room-item:hover{box-shadow:0 8px 30px rgba(0,0,0,0.5)}
+  input:focus, select:focus {outline: none; box-shadow: 0 6px 18px rgba(202,169,82,0.06); border-color: rgba(202,169,82,0.24)}
+</style>
+</head>
+<body>
+  <div class="page">
+    <div class="shell">
+      <header class="hero">
+        <div class="brand">
+          <div class="logo">M</div>
+          <div>
+            <h1>Indiana Gesso e Drywall Solutions</h1>
+            <div class="tag">Arquitetura rápida, limpa e de alta performance</div>
+          </div>
+        </div>
+
+        <!-- hero visual: uses your uploaded screenshot if available -->
+        <div class="hero-visual">
+          <img src="/mnt/data/Captura de Tela (133).png" alt="visual" onerror="this.style.display='none'">
+        </div>
+      </header>
+
+      <div class="content">
+        <div class="section-title">1. Selecione o serviço</div>
+
+        <div class="card inputs">
+          <select id="service">
+            <option value="forro">Forro Drywall (m²)</option>
+            <option value="parede">Parede Drywall (m²)</option>
+            <option value="sanca">Sanca Invertida (m linear)</option>
+            <option value="cortineiro">Cortineiro (m linear)</option>
+            <option value="bouserie">Bouserie / Moldura (m linear)</option>
+            <option value="nicho">Nicho / Painel</option>
+          </select>
+
+          <div class="card" style="padding:12px">
+            <div class="small">Adicionar ambientes (opcional). Nomeie cada ambiente para controle.</div>
+            <div class="row" style="margin-top:10px">
+              <input id="roomName" type="text" placeholder="Nome do ambiente (Ex: Sala)" />
+              <input id="roomX" type="number" step="0.01" placeholder="Comprimento (m)" />
+              <input id="roomY" type="number" step="0.01" placeholder="Largura (m)" />
+            </div>
+            <div style="margin-top:10px;display:flex;gap:8px">
+              <button id="btnAddRoom" class="btn btn-primary">Adicionar Medida</button>
+              <button id="btnClearRooms" class="btn btn-ghost">Limpar ambientes</button>
+            </div>
+
+            <div class="rooms" id="roomsList"></div>
+          </div>
+
+          <!-- fallback single inputs -->
+          <div class="row">
+            <div class="col">
+              <label class="small">Área total (m²) — use apenas sem ambientes</label>
+              <input id="areaM2" type="number" value="20" min="0" step="0.1">
+            </div>
+            <div class="col">
+              <label class="small">Comprimento (m linear) — para sanca/cortineiro/bouserie</label>
+              <input id="linear" type="number" value="4" min="0" step="0.01">
+            </div>
+          </div>
+
+          <div class="row" style="margin-top:10px">
+            <div class="col">
+              <label class="small">Altura da Sala (m)</label>
+              <input id="alturaSala" type="number" value="2.7" step="0.01">
+              <div class="small" style="margin-top:6px">Alturas &gt; 3m aplicam faixa de preço maior.</div>
+            </div>
+
+            <div class="col">
+              <label class="small">Nível de acabamento</label>
+              <select id="level">
+                <option value="economy">Econômico</option>
+                <option value="standard" selected>Padrão</option>
+                <option value="premium">Premium</option>
+              </select>
+            </div>
+
+            <div class="col">
+              <label class="small">Cidade</label>
+              <input id="city" type="text" value="Presidente Prudente">
+            </div>
+          </div>
+
+          <div style="margin-top:12px">
+            <label class="small">Anexar projeto (PDF ou imagem) — opcional</label>
+            <input id="projectFile" type="file" accept="application/pdf,image/*" class="file-input" />
+            <div id="fileLine" class="small" style="margin-top:8px;color:var(--muted)"></div>
+          </div>
+
+          <div style="margin-top:12px;display:flex;gap:10px">
+            <button id="btnEstimate" class="btn btn-primary">Calcular estimativa</button>
+            <button id="btnWhats" class="btn btn-ghost">Abrir WhatsApp</button>
+          </div>
+        </div>
+
+      </div>
+
+      <aside class="side">
+        <div class="section-title">Estimativa rápida</div>
+        <div class="estimate-box card">
+          <div class="small">Serviço</div>
+          <div id="srvLabel" style="font-weight:700;font-size:16px;margin-top:6px">Forro Drywall</div>
+
+          <div style="margin-top:10px" class="small">Total de áreas</div>
+          <div id="totalArea" style="font-weight:700;font-size:18px;margin-top:6px">0 m²</div>
+
+          <div style="margin-top:10px" class="small">Altura sala</div>
+          <div id="hSala" style="font-weight:700;font-size:16px;margin-top:6px">2.70 m</div>
+
+          <div style="margin-top:14px" class="small">Estimativa</div>
+          <div class="estimate-amount" id="estimateText">—</div>
+
+          <div style="margin-top:10px" class="small">Prazo médio: 3–10 dias úteis (depende do escopo)</div>
+
+          <div style="margin-top:14px;display:flex;gap:10px">
+            <button id="btnSchedule" class="btn btn-primary" style="flex:1">Agendar visita técnica</button>
+            <button id="btnDownload" class="btn btn-ghost" style="flex:1">Gerar PDF</button>
+          </div>
+        </div>
+
+        <div style="margin-top:18px" class="card">
+          <div class="small">Seu nome</div>
+          <input id="inputName" type="text" placeholder="Seu nome">
+          <div class="small" style="margin-top:8px">Telefone</div>
+          <input id="inputPhone" type="text" placeholder="(xx) xxxxx-xxxx">
+        </div>
+
+        <div style="margin-top:14px;text-align:center" class="small muted">Indiana Gesso e Drywall Solutions ©</div>
+      </aside>
+
+      <footer>
+        <div class="muted">Mais velocidade, menos surpresa — cotação inicial automática</div>
+        <div class="cta">
+          <div class="small muted">Contato:</div>
+          <div style="font-weight:700;margin-left:6px">(18) 99603-4646</div>
+        </div>
+      </footer>
+
+    </div>
+  </div>
+
+<script>
+  // pricing rules
+  const PRICING = {
+    forro: [80,120],
+    sanca: [90,150],
+    cortineiro: [50,90],
+    bouserie: [25,50],
+    parede: [110,180],
+    nicho: [350,950]
+  };
+  const DISPLACEMENT = { local:[50,120], other:[120,250] };
+
+  // DOM refs
+  const serviceEl = document.getElementById('service');
+  const roomName = document.getElementById('roomName');
+  const roomX = document.getElementById('roomX');
+  const roomY = document.getElementById('roomY');
+  const btnAddRoom = document.getElementById('btnAddRoom');
+  const btnClearRooms = document.getElementById('btnClearRooms');
+  const roomsList = document.getElementById('roomsList');
+  const areaM2 = document.getElementById('areaM2');
+  const linear = document.getElementById('linear');
+  const alturaSala = document.getElementById('alturaSala');
+  const level = document.getElementById('level');
+  const city = document.getElementById('city');
+  const projectFile = document.getElementById('projectFile');
+  const fileLine = document.getElementById('fileLine');
+  const btnEstimate = document.getElementById('btnEstimate');
+  const btnWhats = document.getElementById('btnWhats');
+  const srvLabel = document.getElementById('srvLabel');
+  const totalAreaEl = document.getElementById('totalArea');
+  const estimateText = document.getElementById('estimateText');
+  const hSala = document.getElementById('hSala');
+  const inputName = document.getElementById('inputName');
+  const inputPhone = document.getElementById('inputPhone');
+  const btnSchedule = document.getElementById('btnSchedule');
+  const btnDownload = document.getElementById('btnDownload');
+
+  let rooms = [];
+  let projectFileObj = null;
+
+  function renderRooms(){
+    roomsList.innerHTML = '';
+    rooms.forEach((r,i)=>{
+      const div = document.createElement('div');
+      div.className='room-item';
+      div.innerHTML = `<div class="meta"><div style="font-weight:700">${r.name}</div><div class="tag-room">${r.x}m × ${r.y}m — ${r.area} m²</div></div><div><button class="remove-btn" data-i="${i}">✕</button></div>`;
+      roomsList.appendChild(div);
+      div.querySelector('button').onclick = ()=>{
+        rooms.splice(i,1);
+        renderRooms();
+        updateUI();
+      };
+    });
+    updateUI();
+  }
+
+  document.getElementById('btnAddRoom').onclick = ()=>{
+    const name = (roomName.value||`Ambiente ${rooms.length+1}`).trim();
+    const x = parseFloat(roomX.value)||0;
+    const y = parseFloat(roomY.value)||0;
+    const area = Math.round(x*y*100)/100;
+    if(area<=0){ alert('Informe medidas válidas para o ambiente.'); return; }
+    rooms.push({name,x,y,area});
+    roomName.value=''; roomX.value=''; roomY.value='';
+    renderRooms();
+  };
+  btnClearRooms.onclick = ()=>{ rooms = []; renderRooms(); };
+
+  projectFile.onchange = (e)=>{
+    const f = e.target.files[0];
+    projectFileObj = f || null;
+    if(!f){ fileLine.textContent=''; return; }
+    fileLine.textContent = `Arquivo: ${f.name}`;
+  };
+
+  function totalArea(){
+    if(rooms.length) return rooms.reduce((s,r)=>s + (r.area||0),0);
+    return parseFloat(areaM2.value || 0);
+  }
+
+  function computeEstimate(){
+    const srv = serviceEl.value;
+    const baseArea = totalArea();
+    let min=0,max=0;
+    if(srv==='forro'){
+      if(Number(alturaSala.value) > 3){
+        min = baseArea * 90; max = baseArea * 130;
+      } else {
+        min = baseArea * PRICING.forro[0]; max = baseArea * PRICING.forro[1];
+      }
+    } else if(srv==='parede'){
+      min = baseArea * PRICING.parede[0]; max = baseArea * PRICING.parede[1];
+    } else if(srv==='nicho'){
+      // approximate using last inputs or defaults
+      const w = parseFloat(roomX.value) || 0.6;
+      const h = parseFloat(roomY.value) || 0.8;
+      const areaN = w*h; const scale = Math.max(1, Math.round(areaN/0.5));
+      min = PRICING.nicho[0]*scale; max = PRICING.nicho[1]*scale;
+    } else {
+      const lin = parseFloat(linear.value)||0;
+      min = lin * PRICING[srv][0]; max = lin * PRICING[srv][1];
+    }
+
+    const levelFactor = level.value === 'premium' ? 1.25 : level.value === 'economy' ? 0.9 : 1;
+    min = Math.round(min * levelFactor); max = Math.round(max * levelFactor);
+
+    const disp = (String(city.value).toLowerCase().includes('presidente prudente'))?DISPLACEMENT.local:DISPLACEMENT.other;
+    min += disp[0]; max += disp[1];
+
+    const buffMin = Math.round(min * 1.05); const buffMax = Math.round(max * 1.08);
+    return {min:buffMin,max:buffMax};
+  }
+
+  function formatMoney(v){ return v.toLocaleString('pt-BR'); }
+
+  function updateUI(){
+    srvLabel.textContent = serviceEl.options[serviceEl.selectedIndex].text;
+    totalAreaEl.textContent = `${totalArea().toFixed(2)} m²`;
+    hSala.textContent = `${Number(alturaSala.value||0).toFixed(2)} m`;
+    const est = computeEstimate();
+    estimateText.textContent = `R$ ${formatMoney(est.min)} — R$ ${formatMoney(est.max)}`;
+  }
+
+  // events
+  serviceEl.onchange = updateUI;
+  areaM2.oninput = updateUI;
+  linear.oninput = updateUI;
+  alturaSala.oninput = updateUI;
+  level.onchange = updateUI;
+  city.oninput = updateUI;
+
+  btnEstimate.onclick = ()=>{ updateUI(); window.scrollTo({top:0,behavior:'smooth'}); };
+  btnSchedule.onclick = ()=>{ alert('Visita técnica agendada! Nossa equipe vai entrar em contato.'); };
+
+  btnWhats.onclick = ()=>{
+    const est = computeEstimate();
+    const name = inputName.value || 'cliente';
+    const srv = serviceEl.value;
+    const medidas = rooms.length ? rooms.map(r=>`${r.name}: ${r.x}x${r.y}m (${r.area}m²)`).join('; ') :
+      (srv==='forro' || srv==='parede' ? `${areaM2.value} m²` : `${linear.value} m`);
+    const msg = `Olá, sou ${name} e gostaria de agendar visita técnica.%0A Serviço: ${srv}%0A Medidas: ${medidas}%0A Cidade: ${city.value}%0A Nível: ${level.value}%0A Estimativa: R$ ${formatMoney(est.min)} - R$ ${formatMoney(est.max)}`;
+    const businessPhone = '5518996034646';
+    const url = `https://api.whatsapp.com/send?phone=${businessPhone}&text=${msg}`;
+    window.open(url, '_blank');
+  };
+
+  // PDF generator (simple)
+  btnDownload.onclick = ()=>{
+    const est = computeEstimate();
+    const docTitle = `Orcamento_Moreira_${Date.now()}.pdf`;
+    // create a clean HTML for PDF print
+    const html = `
+      <html><head><meta charset="utf-8"><title>Orçamento</title>
+      <style>body{font-family:Arial;padding:20px;color:#111}h1{color:#000}</style></head><body>
+      <h1> Indiana Gesso e Drywall Solutions — Orçamento Rápido</h1>
+      <p><strong>Serviço:</strong> ${serviceEl.options[serviceEl.selectedIndex].text}</p>
+      <p><strong>Medidas:</strong> ${rooms.length ? rooms.map(r=>`${r.name}: ${r.area} m²`).join('; ') : (serviceEl.value==='forro'||serviceEl.value==='parede' ? `${areaM2.value} m²` : `${linear.value} m`)}</p>
+      <p><strong>Altura sala:</strong> ${Number(alturaSala.value||0).toFixed(2)} m</p>
+      <p><strong>Estimativa:</strong> R$ ${formatMoney(est.min)} — R$ ${formatMoney(est.max)}</p>
+      <p><small>Estimativa inicial — visita técnica confirma preço final.</small></p>
+      </body></html>
+    `;
+    const newWindow = window.open('', '_blank');
+    newWindow.document.write(html);
+    newWindow.document.close();
+    newWindow.print();
+  };
+
+  // init
+  renderRooms();
+  updateUI();
+</script>
+</body>
+</html>
